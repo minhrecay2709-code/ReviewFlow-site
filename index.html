@@ -32,11 +32,28 @@ async function signup() {
   const email = document.getElementById('email').value;
   const password = document.getElementById('password').value;
   const msg = document.getElementById('msg');
-  msg.className = ''; msg.textContent = 'Đang xử lý...';
-  const { data, error } = await supabase.auth.signUp({ email, password });
-  if (error) { msg.className = 'err'; msg.textContent = 'Lỗi: ' + error.message; }
-  else { msg.className = 'ok'; msg.textContent = '✅ Đăng ký thành công! Check email để xác nhận.'; }
+  
+  // Debug: hiện alert để biết code có chạy không
+  alert('Đang thử đăng ký: ' + email);
+  
+  msg.className = ''; 
+  msg.textContent = 'Đang xử lý...';
+  
+  try {
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    
+    if (error) { 
+      msg.className = 'err'; 
+      msg.textContent = 'Lỗi: ' + error.message; 
+      alert('Lỗi: ' + error.message);
+    } else { 
+      msg.className = 'ok'; 
+      msg.textContent = '✅ Đăng ký thành công! Check email để xác nhận.';
+      alert('Thành công!');
+    }
+  } catch (err) {
+    msg.className = 'err';
+    msg.textContent = 'Lỗi kết nối: ' + err.message;
+    alert('Lỗi kết nối: ' + err.message);
+  }
 }
-</script>
-</body>
-</html>
