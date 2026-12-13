@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReviewFlow — Waitlist</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  body { font-family: system-ui; max-width: 480px; margin: 40px auto; padding: 0 20px; }
+  h1 { color: #1a1a1a; }
+  input, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; box-sizing: border-box; }
+  button { background: #000; color: #fff; border: none; cursor: pointer; }
+  #msg { margin-top: 16px; padding: 12px; border-radius: 6px; }
+  .ok { background: #d4edda; color: #155724; }
+  .err { background: #f8d7da; color: #721c24; }
+</style>
+</head>
+<body>
+  <h1>🚀 ReviewFlow</h1>
+  <p>Join the waitlist — get early access.</p>
+  <input id="email" type="email" placeholder="your@email.com">
+  <input id="password" type="password" placeholder="password (min 6 chars)">
+  <button onclick="signup()">Sign Up</button>
+  <div id="msg"></div>
+
+<script>
+const SUPABASE_URL = 'https://rifftaajhxgjszqmmmeu.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpZmZ0YWFqaHhnanN6cW1tbWV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzg5OTEsImV4cCI6MjExMjcxNDk5MX0.Jbp1FTQ4DDb-pvdIMLfLyEA_T2R4gwHXdznks8ArD1w';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function signup() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('msg');
+  msg.className = ''; msg.textContent = 'Đang xử lý...';
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) { msg.className = 'err'; msg.textContent = 'Lỗi: ' + error.message; }
+  else { msg.className = 'ok'; msg.textContent = '✅ Đăng ký thành công! Check email để xác nhận.'; }
+}
+</script>
+</body>
+</html>
